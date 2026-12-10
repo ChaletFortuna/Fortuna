@@ -10,6 +10,7 @@ Modern trilingual (EN/FR/DE) website for Chalet Fortuna, Zermatt, with a reserva
 - `guest.html` — the guest area: login + the welcome guide
 - `fortuna_appliances.html` — appliance manuals (Google Drive links), linked from the guest guide
 - `fortuna.css` — **shared design system**: colours, fonts, nav, buttons, footer used by all three pages. Change the look here, once. After editing it, bump the `?v=` date in the `<link rel="stylesheet">` line of each page so browsers reload it.
+- `legal.html` — legal notice (Impressum) and privacy policy (EN/FR/DE), linked from every footer
 - `favicon.svg` — browser-tab icon
 - `sitemap.xml` — the list of pages (EN/FR/DE) to submit to Google Search Console
 - `images/` — optimized photos (from the old site, 27 MB → 3 MB)
