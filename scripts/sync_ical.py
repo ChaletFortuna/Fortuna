@@ -13,7 +13,7 @@ from datetime import datetime, date
 ICAL_URLS = [
     "https://www.airbnb.fr/calendar/ical/9073008.ics?t=eaea4398c06e4621828ddff1ceada2a7",
     "http://www.vrbo.com/icalendar/f44b643a1f0d448aac60b8a6c5a6a6f5.ics?nonTentative",
-    "https://ical.booking.com/v1/export?t=9b6a63db-233a-4e1e-8324-bc9c879932cc",
+    "https://ical.booking.com/v1/export?t=fb308d8c-cace-419a-ae1b-5ec55b344875",
 ]
 
 def parse_ical(text):
