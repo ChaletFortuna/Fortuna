@@ -442,6 +442,7 @@ td.past div{color:#c9c2b8}
         <a class="btn btn-white" href="https://www.airbnb.com/rooms/9073008" target="_blank" rel="noopener" data-i18n="book_airbnb">Book on Airbnb ★ 4.83</a>
         <a class="btn btn-ghost" href="https://www.vrbo.com/en-gb/p11981152" target="_blank" rel="noopener" id="vrboBtn" data-i18n="book_vrbo">Book on VRBO</a>
         <a class="btn btn-ghost" href="https://www.booking.com/hotel/ch/fortuna-cozy-3-bed-stunning-matterhorn-view-near-skilift.html" target="_blank" rel="noopener" data-i18n="book_booking">Book on Booking.com</a>
+        <a class="btn btn-ghost ztLink" href="https://zermatt.swiss/en/p/chalet-fortuna-01tVj000004t9q1IAA" target="_blank" rel="noopener" data-i18n="book_zermatt">Book on zermatt.swiss</a>
       </div>
     </div>
 
@@ -524,6 +525,7 @@ td.past div{color:#c9c2b8}
         <a href="https://www.airbnb.com/rooms/9073008" target="_blank" rel="noopener">Airbnb</a><br>
         <a href="https://www.vrbo.com/en-gb/p11981152" target="_blank" rel="noopener">VRBO</a><br>
         <a href="https://www.booking.com/hotel/ch/fortuna-cozy-3-bed-stunning-matterhorn-view-near-skilift.html" target="_blank" rel="noopener">Booking.com</a><br>
+        <a class="ztLink" href="https://zermatt.swiss/en/p/chalet-fortuna-01tVj000004t9q1IAA" target="_blank" rel="noopener" data-i18n="foot_zermatt">Zermatt Tourism</a><br>
         <a href="https://www.zermatt.ch" target="_blank" rel="noopener">zermatt.ch</a>
       </div>
     </div>
@@ -586,7 +588,7 @@ en:{
   book_label:"Plan your stay",book_title:"Availability & booking",cal_title:"Reservation calendar",
   cal_free:"Available",cal_booked:"Booked",cal_updated:"Calendar last updated: ",
   book_p:"Book securely through our listings, or contact us directly for longer stays and special requests.",
-  book_airbnb:"Book on Airbnb ★ 4.83",book_vrbo:"Book on VRBO",book_booking:"Book on Booking.com",book_direct:"Direct reservations:",
+  book_airbnb:"Book on Airbnb ★ 4.83",book_vrbo:"Book on VRBO",book_booking:"Book on Booking.com",book_zermatt:"Book on zermatt.swiss",foot_zermatt:"Zermatt Tourism",book_direct:"Direct reservations:",
   loc_label:"Location",loc_title:"In the heart of Zermatt",
   loc1_t:"Sunnegga funicular",loc1_s:"A 5-minute walk to the departure of the mountain metro.",
   loc2_t:"Ski bus stop",loc2_s:"The easiest way to reach the Klein Matterhorn ski area, 3 minutes on foot.",
@@ -654,7 +656,7 @@ fr:{
   book_label:"Préparez votre séjour",book_title:"Disponibilités et réservation",cal_title:"Calendrier des réservations",
   cal_free:"Disponible",cal_booked:"Réservé",cal_updated:"Dernière mise à jour du calendrier : ",
   book_p:"Réservez en toute sécurité via nos annonces, ou contactez-nous directement pour les longs séjours et demandes particulières.",
-  book_airbnb:"Réserver sur Airbnb ★ 4,83",book_vrbo:"Réserver sur VRBO",book_booking:"Réserver sur Booking.com",book_direct:"Réservations directes :",
+  book_airbnb:"Réserver sur Airbnb ★ 4,83",book_vrbo:"Réserver sur VRBO",book_booking:"Réserver sur Booking.com",book_zermatt:"Réserver sur zermatt.swiss",foot_zermatt:"Zermatt Tourisme",book_direct:"Réservations directes :",
   loc_label:"Situation",loc_title:"Au cœur de Zermatt",
   loc1_t:"Funiculaire de Sunnegga",loc1_s:"À 5 minutes à pied du départ du métro alpin.",
   loc2_t:"Arrêt du ski-bus",loc2_s:"Le moyen le plus simple de rejoindre le domaine du Petit Cervin, à 3 minutes à pied.",
@@ -722,7 +724,7 @@ de:{
   book_label:"Planen Sie Ihren Aufenthalt",book_title:"Verfügbarkeit und Buchung",cal_title:"Belegungskalender",
   cal_free:"Frei",cal_booked:"Belegt",cal_updated:"Kalender zuletzt aktualisiert: ",
   book_p:"Buchen Sie sicher über unsere Inserate oder kontaktieren Sie uns direkt für längere Aufenthalte und besondere Wünsche.",
-  book_airbnb:"Auf Airbnb buchen ★ 4,83",book_vrbo:"Auf VRBO buchen",book_booking:"Auf Booking.com buchen",book_direct:"Direktbuchungen:",
+  book_airbnb:"Auf Airbnb buchen ★ 4,83",book_vrbo:"Auf VRBO buchen",book_booking:"Auf Booking.com buchen",book_zermatt:"Auf zermatt.swiss buchen",foot_zermatt:"Zermatt Tourismus",book_direct:"Direktbuchungen:",
   loc_label:"Lage",loc_title:"Im Herzen von Zermatt",
   loc1_t:"Sunnegga-Bahn",loc1_s:"5 Gehminuten bis zur Talstation der Bergbahn.",
   loc2_t:"Skibus-Haltestelle",loc2_s:"Der einfachste Weg ins Skigebiet Klein Matterhorn, 3 Gehminuten entfernt.",
@@ -761,6 +763,8 @@ function applyLang(l){
     if(i18n[l][k]!==undefined) el.innerHTML=i18n[l][k];
   });
   document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('active',b.dataset.lang===l));
+  /* Zermatt Tourism listing in the visitor's language (German has no prefix) */
+  document.querySelectorAll('.ztLink').forEach(x=>x.href='https://zermatt.swiss/'+(l==='de'?'':l+'/')+'p/chalet-fortuna-01tVj000004t9q1IAA');
   const tl=document.getElementById('tourLink'); if(tl) tl.href=TOUR_URL+'&lang='+l;
   renderAmenities(); renderCalendar(); if(window.enqCheck) enqCheck();
 }
