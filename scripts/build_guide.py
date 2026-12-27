@@ -31,6 +31,8 @@ Usage:
   python3 scripts/build_guide.py --guests ACCESS.csv --content      # also re-encrypt content.html
   python3 scripts/build_guide.py --check "Family name" RESNO         # verify a login offline
 Options:
+  --keep         a list is missing today (e.g. the Mac is offline): keep the logins that are open now, except the
+                 ones the given lists show as closed, and only add new ones
   --key FILE     content key file (default guide-src/content.key)
   --today DATE   pretend today is DATE (YYYY-MM-DD), for testing
 """
@@ -149,6 +151,24 @@ def write_guests(key: bytes, guests) -> bool:
     return True
 
 
+def add_guests(key: bytes, guests, closed) -> bool:
+    """--keep: add the open logins to the current guests.json, dropping only those known to be closed."""
+    data = json.loads(OUT_GUESTS.read_text())
+    before = set(data["guests"])
+    entries = {i: e for i, e in data["guests"].items() if i not in closed}
+    new = [g for g in guests if lookup_id(g[0], g[1]) not in entries]
+    if not new and set(entries) == before:
+        return False
+    for name, resno, display in new:
+        salt, iv = secrets.token_bytes(16), secrets.token_bytes(12)
+        payload = json.dumps({"k": b64(key), "name": display}).encode()
+        entries[lookup_id(name, resno)] = {
+            "s": b64(salt), "iv": b64(iv),
+            "w": b64(AESGCM(derive(name, resno, salt)).encrypt(iv, payload, None))}
+    OUT_GUESTS.write_text(json.dumps(dict(data, fp="partial", guests=entries), indent=1))
+    return True
+
+
 def write_content(key: bytes):
     html = SRC_HTML.read_text(encoding="utf-8")
     iv = secrets.token_bytes(12)
@@ -171,6 +191,7 @@ if __name__ == "__main__":
     ap.add_argument("--guests", type=Path, nargs="+")
     ap.add_argument("--content", action="store_true")
     ap.add_argument("--key", type=Path, default=DEFAULT_KEY)
+    ap.add_argument("--keep", action="store_true")
     ap.add_argument("--today")
     ap.add_argument("--check", nargs=2, metavar=("NAME", "RESNO"))
     a = ap.parse_args()
@@ -188,7 +209,14 @@ if __name__ == "__main__":
             lid = lookup_id(name, resno)
             if lid not in seen:
                 seen.add(lid); guests.append((name, resno, display))
-    changed = write_guests(key, guests)
+    if a.keep:
+        listed = set()
+        for path in a.guests:
+            with path.open(newline="", encoding="utf-8-sig") as f:
+                listed |= {lookup_id(r["login"], r["password"]) for r in csv.DictReader(f) if r.get("login")}
+        changed = add_guests(key, guests, listed - seen)
+    else:
+        changed = write_guests(key, guests)
     if a.content:
         write_content(key)
         print("Re-encrypted guide/content.enc.json")
