@@ -18,9 +18,7 @@ Public outputs (committed):
                            is open today, under a key derived (PBKDF2-HMAC-SHA256)
                            from family name + reservation number
 
-Direct bookings: "FORTUNA DIRECT ACCESS.csv" (same columns) is generated daily from the signed
-rental contracts by scripts/direct_access.py (login = family name, password = FORTUNA) and passed
-as a second --guests file.
+Direct bookings are passed as a second --guests file with the same columns; each guest has a personal password.
 
 A guest outside their window (or with status "cancelled") is simply not in guests.json,
 so the site refuses the login. Rebuild daily to open and close windows.
