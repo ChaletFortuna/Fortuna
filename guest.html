@@ -86,6 +86,15 @@ label.f input:focus{outline:2px solid var(--gold);border-color:transparent}
 .g-wifi span{display:block;font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;color:var(--on-dark)}
 .g-wifi b{font-size:1.4rem;font-family:var(--serif);color:#fff;letter-spacing:.02em}
 .g-wifi small{color:var(--on-dark);font-size:.75rem}
+.g-code{display:grid;grid-template-columns:240px 1fr;gap:28px;align-items:center;margin:14px 0 18px;padding:18px;background:var(--pine);border-radius:12px}
+.g-code figure{margin:0}
+.g-code img{aspect-ratio:4/3;object-fit:cover}
+.content .g-code figcaption,.content .g-code p span{color:var(--on-dark)}
+.content .g-code p{margin:0;text-align:center}
+.g-code p span{display:block;font-size:.85rem;letter-spacing:.15em;text-transform:uppercase}
+.content .g-code p b{display:block;color:#fff;font-family:var(--serif);font-size:clamp(3.6rem,10vw,6rem);line-height:1.1;letter-spacing:.12em;margin-right:-.12em}
+.g-phones{display:flex;flex-wrap:wrap;gap:8px 32px;margin-top:10px;font-size:1.1rem}
+.g-phones a{white-space:nowrap;font-weight:600}
 .g-numbers{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0 22px}
 .g-numbers a{text-decoration:none;background:var(--red);color:#fff;border-radius:12px;padding:16px;text-align:center}
 .g-numbers b{display:block;font-size:2rem;font-family:var(--serif);line-height:1}
@@ -141,6 +150,7 @@ label.f input:focus{outline:2px solid var(--gold);border-color:transparent}
 @media(max-width:560px){
   #navWho{display:none!important}
   .g-quick,.g-shops,.g-cards{grid-template-columns:1fr}
+  .g-code{grid-template-columns:1fr;gap:14px}
   .g-table,.g-table tr,.g-table th,.g-table td{display:block;width:auto}
   .g-table th{padding-bottom:0}
   .g-table td{padding-top:4px}
