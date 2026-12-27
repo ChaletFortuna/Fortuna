@@ -64,10 +64,10 @@ guide can always be recovered by decrypting `guide/content.enc.json` with the co
 ### Important
 
 `guide-src/` (readable guide, access list, content key) is in `.gitignore` and must
-**never** be pushed to GitHub. Keep the content key the same: changing it means
-re-encrypting the guide.
+**never** be pushed to GitHub. Changing the content key means
+re-encrypting the guide and rebuilding the logins.
 
-The access file has a permanent test login: `esnou` / `FORTUNA1`.
+The access file also holds a permanent test login (see the file; never write it here: this repository is public).
 
 ## Publish on GitHub Pages
 
