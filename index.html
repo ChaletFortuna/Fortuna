@@ -248,6 +248,25 @@ td.past div{color:#c9c2b8}
 .enq-ok{display:none;font-size:.84rem;background:var(--pine-soft);color:var(--pine);border-radius:var(--radius-sm);padding:10px 14px}
 .enq-ok.show{display:block}
 
+/* MATTERHORNCARD */
+.gcard{background:var(--cream-2)}
+.gcard-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
+.gcard-grid p{color:var(--ink-soft);margin-bottom:16px}
+.gcard .perks{margin-bottom:24px}
+.gcard-visual{display:flex;flex-direction:column;justify-content:space-between;aspect-ratio:1.586;width:100%;max-width:420px;justify-self:center;padding:28px 30px;border-radius:18px;background:linear-gradient(135deg,var(--pine),#46594a);border:1px solid rgba(184,137,74,.6);box-shadow:var(--shadow);color:#fff;text-decoration:none;transition:transform .25s}
+.gcard-visual:hover{transform:translateY(-4px)}
+.gcard-visual small{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--on-dark)}
+.gcard-visual b{font-family:var(--serif);font-size:clamp(1.9rem,4vw,2.6rem);line-height:1;color:#fff}
+.gcard-visual span{font-size:.88rem;color:#e3c795;font-weight:600}
+.gcard-sub{margin-top:44px}
+.gcard-offers{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.gcard-offers a{display:inline-block;margin-top:12px;font-size:.9rem;font-weight:600}
+.gcard-note{margin-top:18px;font-size:.86rem;color:var(--ink-soft)}
+a.badge{color:inherit;text-decoration:none}
+a.badge:hover{background:rgba(255,255,255,.28)}
+.book-side .book-card{margin:6px 0 0;color:#fff}
+.book-side .book-card a{color:#e3c795;font-weight:600}
+
 /* LOCATION */
 .loc-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
 .loc-grid img{border-radius:var(--radius);box-shadow:var(--shadow)}
@@ -268,7 +287,7 @@ td.past div{color:#c9c2b8}
 .guest-cta .btn{flex:none}
 
 @media(max-width:900px){
-  .about-grid,.book-grid,.loc-grid,.direct-card{grid-template-columns:1fr}
+  .about-grid,.book-grid,.loc-grid,.direct-card,.gcard-grid{grid-template-columns:1fr}
   .direct-card{padding:28px 24px;gap:28px}
   .gal-grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:150px}
   .amen-grid,.info-grid{grid-template-columns:1fr 1fr}
@@ -276,7 +295,7 @@ td.past div{color:#c9c2b8}
   .cal-months{grid-template-columns:1fr}
 }
 @media(max-width:560px){
-  .amen-grid,.info-grid{grid-template-columns:1fr}
+  .amen-grid,.info-grid,.gcard-offers{grid-template-columns:1fr}
   section{padding:56px 0}
   h2{font-size:2rem}
   .enq{grid-template-columns:1fr}
@@ -320,6 +339,7 @@ td.past div{color:#c9c2b8}
       <span class="badge">★ 4.83 · Airbnb</span>
       <span class="badge" data-i18n="badge_superhost">Superhost · 15 years</span>
       <span class="badge" data-i18n="badge_fav">Guest Favourite</span>
+      <a class="badge" href="#guestcard" data-i18n="badge_card">Matterhorncard included</a>
     </div>
     <h1><span class="hero-kicker">Chalet Fortuna · Zermatt</span><span data-i18n="hero_title">Your alpine home<br>facing the Matterhorn</span></h1>
     <p class="tag" data-i18n="hero_tag">A sunny, cosy 3-bedroom apartment in a traditional wooden chalet in the heart of Zermatt — 5 minutes from the Sunnegga funicular.</p>
@@ -412,6 +432,35 @@ td.past div{color:#c9c2b8}
   </div>
 </section>
 
+<section id="guestcard" class="gcard">
+  <div class="container">
+    <div class="gcard-grid">
+      <div>
+        <div class="section-label" data-i18n="mc_label">Included with every booking</div>
+        <h2 data-i18n="mc_title">Your free Matterhorncard</h2>
+        <p data-i18n="mc_p">As a guest of Chalet Fortuna you receive the Matterhorncard, the guest card of the Zermatt Apartment Verein (ZAV), <b>whichever way you book</b>: directly with us, or on Airbnb, VRBO, Booking.com or zermatt.swiss.</p>
+        <ul class="perks">
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span data-i18n="mc_li1">Discounts and special offers at ski and sports shops, restaurants, spas, museums and mountain activities</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span data-i18n="mc_li2">Free of charge, with no app and no account: just show the QR code</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span data-i18n="mc_li3">We give it to you for the dates of your stay</span></li>
+        </ul>
+        <a class="btn btn-gold" href="https://www.matterhorncard.ch/" target="_blank" rel="noopener" data-i18n="mc_cta">See all the offers</a>
+      </div>
+      <a class="gcard-visual" href="https://www.matterhorncard.ch/" target="_blank" rel="noopener" aria-label="Matterhorncard">
+        <small data-i18n="mc_card_s">Guest card · Zermatt</small>
+        <b>Matterhorncard</b>
+        <span data-i18n="mc_card_f">Included with your stay</span>
+      </a>
+    </div>
+    <div class="section-label gcard-sub" data-i18n="mc_ski_label">ZAV ski pass offers</div>
+    <div class="gcard-offers">
+      <div class="info-card"><h3 data-i18n="mc_ski_t">20% off the Zermatt ski pass</h3><p data-i18n="mc_ski_p">For adults, on the Zermatt ski pass (not the international one).</p><a class="zsPack" data-pack="Skipass-Special-01tVj0000064SOrIAM" href="https://zermatt.swiss/en/p/Skipass-Special-01tVj0000064SOrIAM?serviceProviderIDs=TDS00020010416504933" target="_blank" rel="noopener"><span data-i18n="mc_offer">View the offer</span> ↗</a></div>
+      <div class="info-card"><h3 data-i18n="mc_peak_t">25% off the winter Peak Pass</h3><p data-i18n="mc_peak_p">For adults on foot: unlimited trips to the main viewpoints (not valid for skiing).</p><a class="zsPack" data-pack="Peak-Pass-Special-winter-01tVj000005x0YzIAI" href="https://zermatt.swiss/en/p/Peak-Pass-Special-winter-01tVj000005x0YzIAI?serviceProviderIDs=TDS00020010416504933" target="_blank" rel="noopener"><span data-i18n="mc_offer">View the offer</span> ↗</a></div>
+    </div>
+    <p class="gcard-note" data-i18n="mc_note">These two offers are packages for stays of 4 nights or more in a ZAV apartment: the stay and the discount are booked together on zermatt.swiss, in limited numbers, and cannot be cancelled. <b>Already booked your stay, or booking on another site? Do not book it a second time there:</b> <a href="mailto:chalet.fortuna.zermatt@gmail.com?subject=ZAV%20ski%20pass%20offer">write to us</a> before buying your passes.</p>
+  </div>
+</section>
+
 <section id="booking" class="book on-dark">
   <div class="container">
     <div class="section-label" data-i18n="book_label">Plan your stay</div>
@@ -443,6 +492,7 @@ td.past div{color:#c9c2b8}
         <a class="btn btn-ghost" href="https://www.vrbo.com/en-gb/p11981152" target="_blank" rel="noopener" id="vrboBtn" data-i18n="book_vrbo">Book on VRBO</a>
         <a class="btn btn-ghost" href="https://www.booking.com/hotel/ch/fortuna-cozy-3-bed-stunning-matterhorn-view-near-skilift.html" target="_blank" rel="noopener" data-i18n="book_booking">Book on Booking.com</a>
         <a class="btn btn-ghost ztLink" href="https://zermatt.swiss/en/p/chalet-fortuna-01tVj000004t9q1IAA" target="_blank" rel="noopener" data-i18n="book_zermatt">Book on zermatt.swiss</a>
+        <p class="book-card" data-i18n="book_card"><a href="#guestcard">Matterhorncard</a> included, whichever site you book on.</p>
       </div>
     </div>
 
@@ -456,7 +506,6 @@ td.past div{color:#c9c2b8}
           <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span data-i18n="perk2"><b>Direct contact with Olivier</b>, your host for 15 years, in English or French.</span></li>
           <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span data-i18n="perk3"><b>Flexible</b> for longer stays, arrival days and special requests.</span></li>
           <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span data-i18n="perk4"><b>Rental agreement and invoice</b> provided for every stay.</span></li>
-          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span data-i18n="perk5"><b><a href="https://www.matterhorncard.ch/" target="_blank" rel="noopener">Matterhorncard</a> included, free of charge</b> — discounts at partner ski shops, restaurants, spas and activities in and around Zermatt during your stay.</span></li>
         </ul>
       </div>
       <form class="enq" id="enqForm">
@@ -549,7 +598,24 @@ en:{
   perk2:"<b>Direct contact with Olivier</b>, your host for 15 years, in English or French.",
   perk3:"<b>Flexible</b> for longer stays, arrival days and special requests.",
   perk4:"<b>Rental agreement and invoice</b> provided for every stay.",
-  perk5:"<b><a href=\"https://www.matterhorncard.ch/\" target=\"_blank\" rel=\"noopener\">Matterhorncard</a> included, free of charge</b> — discounts at partner ski shops, restaurants, spas and activities in and around Zermatt during your stay.",
+  badge_card:"Matterhorncard included",
+  mc_label:"Included with every booking",
+  mc_title:"Your free Matterhorncard",
+  mc_p:"As a guest of Chalet Fortuna you receive the Matterhorncard, the guest card of the Zermatt Apartment Verein (ZAV), <b>whichever way you book</b>: directly with us, or on Airbnb, VRBO, Booking.com or zermatt.swiss.",
+  mc_li1:"Discounts and special offers at ski and sports shops, restaurants, spas, museums and mountain activities",
+  mc_li2:"Free of charge, with no app and no account: just show the QR code",
+  mc_li3:"We give it to you for the dates of your stay",
+  mc_cta:"See all the offers",
+  mc_card_s:"Guest card · Zermatt",
+  mc_card_f:"Included with your stay",
+  mc_ski_label:"ZAV ski pass offers",
+  mc_ski_t:"20% off the Zermatt ski pass",
+  mc_ski_p:"For adults, on the Zermatt ski pass (not the international one).",
+  mc_peak_t:"25% off the winter Peak Pass",
+  mc_peak_p:"For adults on foot: unlimited trips to the main viewpoints (not valid for skiing).",
+  mc_offer:"View the offer",
+  mc_note:"These two offers are packages for stays of 4 nights or more in a ZAV apartment: the stay and the discount are booked together on zermatt.swiss, in limited numbers, and cannot be cancelled. <b>Already booked your stay, or booking on another site? Do not book it a second time there:</b> <a href=\"mailto:chalet.fortuna.zermatt@gmail.com?subject=ZAV%20ski%20pass%20offer\">write to us</a> before buying your passes.",
+  book_card:"<a href=\"#guestcard\">Matterhorncard</a> included, whichever site you book on.",
   enq_in:"Arrival",
   enq_out:"Departure",
   enq_name:"Your name",
@@ -618,7 +684,24 @@ fr:{
   perk2:"<b>Contact direct avec Olivier</b>, votre hôte depuis 15 ans, en français ou en anglais.",
   perk3:"<b>Souplesse</b> pour les longs séjours, les jours d'arrivée et les demandes particulières.",
   perk4:"<b>Contrat de location et facture</b> fournis pour chaque séjour.",
-  perk5:"<b><a href=\"https://www.matterhorncard.ch/\" target=\"_blank\" rel=\"noopener\">Matterhorncard</a> offerte</b> — des réductions chez les partenaires à Zermatt et dans les environs pendant votre séjour : magasins de ski, restaurants, spas et activités.",
+  badge_card:"Matterhorncard incluse",
+  mc_label:"Inclus dans chaque réservation",
+  mc_title:"Votre Matterhorncard offerte",
+  mc_p:"En séjournant au Chalet Fortuna, vous recevez la Matterhorncard, la carte d’hôte du Zermatt Apartment Verein (ZAV), <b>quel que soit votre mode de réservation</b> : en direct, ou sur Airbnb, VRBO, Booking.com ou zermatt.swiss.",
+  mc_li1:"Réductions et offres spéciales : magasins de ski et de sport, restaurants, spas, musées et activités en montagne",
+  mc_li2:"Gratuite, sans application ni compte : il suffit de présenter le QR code",
+  mc_li3:"Nous vous la remettons pour les dates de votre séjour",
+  mc_cta:"Voir toutes les offres",
+  mc_card_s:"Carte d’hôte · Zermatt",
+  mc_card_f:"Incluse dans votre séjour",
+  mc_ski_label:"Offres forfaits de la ZAV",
+  mc_ski_t:"20 % sur le forfait de ski Zermatt",
+  mc_ski_p:"Pour les adultes, sur le forfait Zermatt (hors forfait international).",
+  mc_peak_t:"25 % sur le Peak Pass d’hiver",
+  mc_peak_p:"Pour les adultes non-skieurs : accès illimité aux principaux points de vue (non valable pour skier).",
+  mc_offer:"Voir l’offre",
+  mc_note:"Ces deux offres sont des packages pour les séjours d’au moins 4 nuits dans un appartement ZAV : le séjour et la réduction se réservent ensemble sur zermatt.swiss, en nombre limité et sans annulation possible. <b>Séjour déjà réservé, ou réservé sur un autre site ? Ne le réservez pas une seconde fois :</b> <a href=\"mailto:chalet.fortuna.zermatt@gmail.com?subject=Offre%20forfait%20ZAV\">écrivez-nous</a> avant d’acheter vos forfaits.",
+  book_card:"<a href=\"#guestcard\">Matterhorncard</a> incluse, quel que soit le site de réservation.",
   enq_in:"Arrivée",
   enq_out:"Départ",
   enq_name:"Votre nom",
@@ -687,7 +770,24 @@ de:{
   perk2:"<b>Direkter Kontakt mit Olivier</b>, Ihrem Gastgeber seit 15 Jahren, auf Englisch oder Französisch.",
   perk3:"<b>Flexibel</b> bei längeren Aufenthalten, Anreisetagen und besonderen Wünschen.",
   perk4:"<b>Mietvertrag und Rechnung</b> für jeden Aufenthalt.",
-  perk5:"<b><a href=\"https://www.matterhorncard.ch/\" target=\"_blank\" rel=\"noopener\">Matterhorncard</a> kostenlos inklusive</b> — Vergünstigungen bei Partnern in und um Zermatt während Ihres Aufenthalts: Skigeschäfte, Restaurants, Spas und Aktivitäten.",
+  badge_card:"Matterhorncard inklusive",
+  mc_label:"Bei jeder Buchung inklusive",
+  mc_title:"Ihre kostenlose Matterhorncard",
+  mc_p:"Als Gast im Chalet Fortuna erhalten Sie die Matterhorncard, die Gästekarte des Zermatt Apartment Vereins (ZAV), <b>egal wie Sie buchen</b>: direkt bei uns oder über Airbnb, VRBO, Booking.com oder zermatt.swiss.",
+  mc_li1:"Vergünstigungen und Spezialangebote bei Ski- und Sportgeschäften, Restaurants, Spas, Museen und Bergaktivitäten",
+  mc_li2:"Kostenlos, ohne App und ohne Konto: einfach den QR-Code zeigen",
+  mc_li3:"Sie erhalten sie von uns für die Dauer Ihres Aufenthalts",
+  mc_cta:"Alle Angebote ansehen",
+  mc_card_s:"Gästekarte · Zermatt",
+  mc_card_f:"In Ihrem Aufenthalt inbegriffen",
+  mc_ski_label:"ZAV-Angebote für Bergbahnpässe",
+  mc_ski_t:"20 % auf den Skipass Zermatt",
+  mc_ski_p:"Für Erwachsene, auf den Skipass Zermatt (nicht auf den Skipass International).",
+  mc_peak_t:"25 % auf den Peak Pass Winter",
+  mc_peak_p:"Für Erwachsene ohne Ski: unbegrenzte Fahrten zu den wichtigsten Aussichtspunkten (nicht zum Skifahren gültig).",
+  mc_offer:"Zum Angebot",
+  mc_note:"Beide Angebote sind Pauschalen für Aufenthalte ab 4 Nächten in einer ZAV-Wohnung: Aufenthalt und Ermässigung werden zusammen auf zermatt.swiss gebucht, in begrenzter Stückzahl und nicht stornierbar. <b>Aufenthalt schon gebucht oder Buchung über eine andere Website? Buchen Sie ihn dort nicht ein zweites Mal:</b> <a href=\"mailto:chalet.fortuna.zermatt@gmail.com?subject=ZAV-Skipass-Angebot\">Schreiben Sie uns</a>, bevor Sie Ihre Pässe kaufen.",
+  book_card:"<a href=\"#guestcard\">Matterhorncard</a> inklusive, egal über welche Website Sie buchen.",
   enq_in:"Anreise",
   enq_out:"Abreise",
   enq_name:"Ihr Name",
@@ -769,6 +869,8 @@ function applyLang(l){
   document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('active',b.dataset.lang===l));
   /* Zermatt Tourism listing in the visitor's language (German has no prefix) */
   document.querySelectorAll('.ztLink').forEach(x=>x.href='https://zermatt.swiss/'+(l==='de'?'':l+'/')+'p/chalet-fortuna-01tVj000004t9q1IAA');
+  /* ZAV ski pass packages on zermatt.swiss, limited to Chalet Fortuna */
+  document.querySelectorAll('.zsPack').forEach(x=>x.href='https://zermatt.swiss/'+(l==='de'?'':l+'/')+'p/'+x.dataset.pack+'?serviceProviderIDs=TDS00020010416504933');
   const tl=document.getElementById('tourLink'); if(tl) tl.href=TOUR_URL+'&lang='+l;
   renderAmenities(); renderCalendar(); if(window.enqCheck) enqCheck();
 }
